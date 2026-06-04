@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lazer — Sailing Experiences · Private Charters in Madeira</title>
+  <meta name="description" content="Set sail. Slow down. Connect. Private charters aboard LAZER, a classic 9-metre sailing yacht for up to 6 guests, on the wild Atlantic coast of Madeira Island, Portugal." />
+  <link rel="icon" href="brand_assets/Logos/SVG/Logo-Lazer-05.svg" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Lazer — Sailing Experiences · Madeira" />
+  <meta property="og:description" content="Private sailing charters for up to 6 guests on the Atlantic coast of Madeira." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="assets/lazer-boat.jpg" />
+
+  <!-- Fonts: Fraunces (display serif) + Plus Jakarta Sans (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy:  { DEFAULT: '#15224f', deep: '#0c1330', 700: '#1b2c63', 600: '#28407e' },
+            teal:  { DEFAULT: '#0e5878', 600: '#0b475f' },
+            cyan:  { DEFAULT: '#0fa4c1', deep: '#0878a8' },
+            sky:   { DEFAULT: '#9fb8d6', soft: '#cdddee' },
+            gold:  { DEFAULT: '#c8a878', soft: '#e0cba3', deep: '#a9875a' },
+            cream: '#f7f5ef',
+            mist:  '#eef3f8',
+          },
+          fontFamily: {
+            display: ['Fraunces', 'ui-serif', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
+          },
+          letterSpacing: { eyebrow: '0.24em' },
+          boxShadow: {
+            card:  '0 1px 2px rgba(21,34,79,.05), 0 14px 34px -16px rgba(21,34,79,.28)',
+            float: '0 10px 26px -12px rgba(21,34,79,.30), 0 40px 70px -34px rgba(12,19,48,.50)',
+            glow:  '0 14px 40px -12px rgba(15,164,193,.50)',
+          },
+          borderRadius: { '2xl': '1.1rem', '3xl': '1.6rem', '4xl': '2.2rem' },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root { --header-h: 76px; }
+    html { -webkit-text-size-adjust: 100%; }
+    body { font-family: 'Plus Jakarta Sans', system-ui, sans-serif; color: #15224f; background: #fff; }
+    ::selection { background: #0fa4c1; color: #fff; }
+
+    h1, h2, h3, .font-display { font-family: 'Fraunces', Georgia, serif; }
+
+    /* Anchor offset so fixed header doesn't cover section tops */
+    section[id], div[id].anchor { scroll-margin-top: calc(var(--header-h) + 14px); }
+
+    /* Eyebrow label */
+    .eyebrow {
+      font-size: .72rem; font-weight: 700; letter-spacing: .24em; text-transform: uppercase;
+      display: inline-flex; align-items: center; gap: .6rem;
+    }
+    .eyebrow::before { content: ""; width: 30px; height: 1px; background: currentColor; opacity: .55; }
+
+    /* Tinted grain overlay for depth */
+    .grain::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .05; mix-blend-mode: overlay;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .55rem;
+      font-weight: 600; font-size: .95rem; line-height: 1; border-radius: 999px;
+      padding: .95rem 1.6rem; cursor: pointer; border: 1px solid transparent;
+      transition: transform .35s cubic-bezier(.2,.9,.3,1.2), box-shadow .35s ease, background-color .25s ease, color .25s ease, border-color .25s ease;
+      will-change: transform;
+    }
+    .btn:active { transform: translateY(1px) scale(.99); }
+    .btn-primary { background: linear-gradient(120deg, #0fa4c1, #0e5878); color: #fff; box-shadow: 0 12px 30px -14px rgba(15,164,193,.7); }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -14px rgba(15,164,193,.85); }
+    .btn-gold { background: linear-gradient(120deg, #d8b888, #b9935f); color: #15224f; box-shadow: 0 12px 30px -14px rgba(169,135,90,.8); }
+    .btn-gold:hover { transform: translateY(-2px); box-shadow: 0 18px 40px -14px rgba(169,135,90,.9); }
+    .btn-ghost { background: rgba(255,255,255,.07); color: #fff; border-color: rgba(255,255,255,.45); backdrop-filter: blur(4px); }
+    .btn-ghost:hover { background: rgba(255,255,255,.16); transform: translateY(-2px); }
+    .btn-outline { background: transparent; color: #15224f; border-color: rgba(21,34,79,.25); }
+    .btn-outline:hover { border-color: #0fa4c1; color: #0878a8; transform: translateY(-2px); }
+
+    a, button, input, select, textarea, summary { outline: none; }
+    a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, summary:focus-visible {
+      outline: 2px solid #0fa4c1; outline-offset: 3px; border-radius: 6px;
+    }
+
+    .link-arrow { display: inline-flex; align-items: center; gap: .4rem; font-weight: 600; color: #0878a8; }
+    .link-arrow svg { transition: transform .3s cubic-bezier(.2,.9,.3,1.2); }
+    .link-arrow:hover svg { transform: translateX(4px); }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(26px); transition: opacity .8s ease, transform .8s cubic-bezier(.2,.7,.3,1); }
+    .reveal.is-visible { opacity: 1; transform: none; }
+    .reveal[data-delay="1"] { transition-delay: .08s; }
+    .reveal[data-delay="2"] { transition-delay: .16s; }
+    .reveal[data-delay="3"] { transition-delay: .24s; }
+
+    /* Header */
+    #site-header { transition: background-color .4s ease, box-shadow .4s ease, backdrop-filter .4s ease, padding .4s ease; }
+    #site-header.scrolled { background: rgba(13,19,48,.88); backdrop-filter: blur(10px); box-shadow: 0 10px 30px -20px rgba(0,0,0,.8); }
+
+    /* Mobile menu */
+    #mobile-menu { transition: opacity .35s ease, transform .35s ease; }
+    #mobile-menu.hidden-menu { opacity: 0; transform: translateY(-12px); pointer-events: none; }
+
+    /* Activity tiles */
+    .tile-ico { transition: transform .4s cubic-bezier(.2,.9,.3,1.2), background-color .3s ease; }
+    .activity:hover .tile-ico { transform: translateY(-5px); }
+
+    /* Cards hover lift */
+    .lift { transition: transform .45s cubic-bezier(.2,.9,.3,1.2), box-shadow .45s ease; }
+    .lift:hover { transform: translateY(-6px); box-shadow: 0 24px 50px -22px rgba(21,34,79,.5); }
+
+    /* Booking calendar */
+    .cal-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px; }
+    .cal-dow { font-size: .68rem; font-weight: 700; letter-spacing: .12em; color: #8895ad; text-align: center; padding-bottom: 4px; }
+    .cal-day { aspect-ratio: 1/1; display: flex; align-items: center; justify-content: center; font-size: .85rem; font-weight: 600;
+      border-radius: 999px; border: 1.5px solid transparent; color: #15224f; position: relative; transition: transform .2s ease, background-color .2s ease, color .2s ease; }
+    .cal-day.is-click { cursor: pointer; }
+    .cal-day.is-click:hover { transform: scale(1.08); }
+    .cal-day.available { border-color: #2fa36a; color: #1f7a4d; }
+    .cal-day.booked { border-color: #d9534f; color: #c0413d; opacity: .65; cursor: not-allowed; }
+    .cal-day.pending { border-color: #e7b53c; color: #b08612; }
+    .cal-day.partial { border-color: #a9875a; color: #8a6a3e; }
+    .cal-day.past { color: #c2c9d6; cursor: default; }
+    .cal-day.today { box-shadow: 0 0 0 2px #cdddee; }
+    .cal-day.selected { background: #15224f; color: #fff; border-color: #15224f; box-shadow: 0 8px 18px -8px rgba(21,34,79,.7); }
+    .legend-dot { width: 22px; height: 22px; border-radius: 999px; border: 1.5px solid; display: inline-flex; align-items: center; justify-content: center; font-size: .6rem; font-weight: 700; }
+
+    /* Time slot buttons */
+    .slot { width: 100%; text-align: left; border: 1.5px solid rgba(21,34,79,.14); background: #fff; border-radius: 14px; padding: .85rem 1.1rem;
+      font-weight: 600; color: #2a3556; cursor: pointer; transition: border-color .25s ease, background-color .25s ease, transform .25s ease, box-shadow .25s ease; }
+    .slot:hover { border-color: #0fa4c1; transform: translateY(-1px); }
+    .slot.active { background: #15224f; color: #fff; border-color: #15224f; box-shadow: 0 12px 26px -14px rgba(21,34,79,.7); }
+    .slot small { display: block; font-weight: 500; opacity: .7; font-size: .78rem; margin-top: .15rem; }
+
+    .stepper button { width: 38px; height: 38px; border-radius: 999px; border: 1.5px solid rgba(21,34,79,.18); font-size: 1.2rem; font-weight: 600; color: #15224f; cursor: pointer; transition: border-color .2s, background-color .2s, transform .2s; }
+    .stepper button:hover { border-color: #0fa4c1; background: #f3fafc; }
+    .stepper button:active { transform: scale(.94); }
+
+    /* FAQ */
+    details.faq { border-bottom: 1px solid rgba(21,34,79,.12); }
+    details.faq summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 1.35rem 0; font-weight: 600; font-size: 1.06rem; color: #15224f; }
+    details.faq summary::-webkit-details-marker { display: none; }
+    details.faq .faq-icon { flex: none; width: 30px; height: 30px; border-radius: 999px; border: 1.5px solid rgba(21,34,79,.2); display: grid; place-items: center; transition: transform .35s ease, background-color .3s, border-color .3s, color .3s; color: #0878a8; }
+    details.faq[open] .faq-icon { transform: rotate(45deg); background: #15224f; color: #fff; border-color: #15224f; }
+    details.faq .faq-body { overflow: hidden; color: #4a5675; line-height: 1.75; padding: 0 0 1.4rem; max-width: 60ch; }
+
+    /* Timeline */
+    .tl-line { background: linear-gradient(to bottom, #0fa4c1, #15224f); }
+
+    /* Toast */
+    #toast { transition: opacity .4s ease, transform .4s ease; }
+    #toast.hide { opacity: 0; transform: translateY(14px); pointer-events: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+      .btn, .lift, .tile-ico, .link-arrow svg { transition: none !important; }
+    }
+  </style>
+</head>
+
+<body class="antialiased">
+
+  <!-- ======================= HEADER ======================= -->
+  <header id="site-header" class="fixed top-0 inset-x-0 z-50">
+    <div class="absolute inset-0 bg-gradient-to-b from-navy-deep/70 to-transparent pointer-events-none" id="header-scrim"></div>
+    <nav class="relative max-w-7xl mx-auto px-5 sm:px-8 h-[76px] flex items-center justify-between">
+      <a href="#top" class="flex items-center" aria-label="Lazer Sailing Experiences — home">
+        <img src="brand_assets/Logos/SVG/Logo-Lazer-06.svg" alt="Lazer Sailing Experiences" class="h-9 sm:h-10 w-auto" />
+      </a>
+
+      <div class="hidden lg:flex items-center gap-8 text-[.92rem] font-medium text-white/90">
+        <a href="#tours" class="hover:text-cyan transition-colors">Experiences</a>
+        <a href="#learn" class="hover:text-cyan transition-colors">Learn to Sail</a>
+        <a href="#journeys" class="hover:text-cyan transition-colors">Journeys</a>
+        <a href="#about" class="hover:text-cyan transition-colors">Skipper</a>
+        <a href="#contact" class="hover:text-cyan transition-colors">Contact</a>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a href="tel:+351912936006" class="hidden md:inline-flex items-center gap-2 text-white/85 text-sm font-medium hover:text-cyan transition-colors">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+          +351 912 936 006
+        </a>
+        <a href="#book" class="btn btn-gold !py-2.5 !px-5 text-sm">Book now</a>
+        <button id="menu-btn" class="lg:hidden inline-flex items-center justify-center w-10 h-10 rounded-full border border-white/30 text-white" aria-label="Open menu" aria-expanded="false">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="7" x2="21" y2="7"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="17" x2="21" y2="17"/></svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden-menu lg:hidden absolute inset-x-3 top-[80px] rounded-3xl bg-navy-deep/95 backdrop-blur-md border border-white/10 shadow-float p-6">
+      <div class="flex flex-col gap-1 text-white/90 font-medium">
+        <a href="#tours" class="py-3 border-b border-white/10 hover:text-cyan">Experiences</a>
+        <a href="#learn" class="py-3 border-b border-white/10 hover:text-cyan">Learn to Sail</a>
+        <a href="#journeys" class="py-3 border-b border-white/10 hover:text-cyan">Journeys</a>
+        <a href="#about" class="py-3 border-b border-white/10 hover:text-cyan">Skipper</a>
+        <a href="#contact" class="py-3 hover:text-cyan">Contact</a>
+      </div>
+      <a href="#book" class="btn btn-gold w-full mt-5">Book your date</a>
+    </div>
+  </header>
+
+  <!-- ======================= HERO ======================= -->
+  <section id="top" class="relative h-[620px] sm:h-[680px] lg:h-[740px] flex items-end overflow-hidden grain">
+    <!-- Real boat photo (LAZER · POLO0122W) — swap-ready for a hi-res hero shot.
+         Image is wide (2.93:1); fixed hero height keeps the whole boat in frame. -->
+    <div class="absolute inset-0 bg-center bg-cover" style="background-image:url('assets/lazer-boat.jpg'); background-position: 50% 46%;"></div>
+    <div class="absolute inset-0" style="background:
+        radial-gradient(120% 90% at 15% 110%, rgba(12,19,48,.92), transparent 60%),
+        linear-gradient(180deg, rgba(12,19,48,.55) 0%, rgba(12,19,48,.10) 30%, rgba(12,19,48,.55) 78%, rgba(12,19,48,.92) 100%);"></div>
+
+    <div class="relative w-full max-w-7xl mx-auto px-5 sm:px-8 pb-14 sm:pb-20 pt-24">
+      <p class="eyebrow text-gold-soft reveal">Madeira Island · Portugal</p>
+      <h1 class="reveal mt-5 text-white font-display font-medium leading-[.98] tracking-tight text-[clamp(2.9rem,8vw,6.3rem)]">
+        Set Sail.<br />Slow Down. <span class="text-sky">Connect.</span>
+      </h1>
+      <p class="reveal mt-6 max-w-xl text-white/85 text-lg leading-relaxed" data-delay="1">
+        Private charters and hands-on sailing aboard <span class="text-white font-semibold">LAZER</span> — a classic 9-metre yacht for up to six guests. No 100-seat catamarans, no queues: just you, the wind, and a master skipper.
+      </p>
+
+      <div class="reveal mt-9 flex flex-wrap items-center gap-3" data-delay="2">
+        <a href="#book" class="btn btn-primary">Book your date</a>
+        <a href="#learn" class="btn btn-ghost">Learn to sail</a>
+      </div>
+
+      <div class="reveal mt-12 flex flex-wrap items-center gap-x-8 gap-y-3 text-white/75 text-sm" data-delay="3">
+        <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Skippered by a Yacht Master</span>
+        <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan"></span> Private · max 6 guests</span>
+        <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan"></span> Take the helm &amp; learn</span>
+        <span class="inline-flex items-center gap-2"><span class="w-1.5 h-1.5 rounded-full bg-cyan"></span> Funchal · year-round</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= THE EXPERIENCE ======================= -->
+  <section id="experience" class="relative bg-cream py-24 sm:py-32">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl reveal">
+        <p class="eyebrow text-teal">The Lazer difference</p>
+        <h2 class="mt-5 font-display text-navy text-[clamp(2rem,4.5vw,3.2rem)] leading-tight tracking-tight">Not another boat tour</h2>
+        <p class="mt-5 text-navy/70 text-lg leading-relaxed">Madeira's water is full of 90-seat catamarans and dolphin-spotting queues. Lazer is the deliberate opposite — a private classic yacht, a Yacht Master skipper, and the chance to actually learn to sail.</p>
+      </div>
+
+      <div class="mt-14 grid md:grid-cols-3 gap-6">
+        <!-- card 1 -->
+        <article class="lift reveal bg-white rounded-3xl p-8 shadow-card border border-navy/5" data-delay="1">
+          <div class="w-14 h-14 rounded-2xl grid place-items-center bg-mist text-teal">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9.5" r="2.2"/><path d="M3 19c0-3 2.7-5 6-5s6 2 6 5"/><path d="M15 14.5c2.5.2 4.5 2 4.5 4.5"/></svg>
+          </div>
+          <h3 class="mt-6 text-xl font-display text-navy">Just the six of you</h3>
+          <p class="mt-3 text-navy/65 leading-relaxed">Never more than six guests — the opposite of the 90-seat catamarans. The boat, the day and the route are yours alone.</p>
+        </article>
+        <!-- card 2 -->
+        <article class="lift reveal bg-white rounded-3xl p-8 shadow-card border border-navy/5" data-delay="2">
+          <div class="w-14 h-14 rounded-2xl grid place-items-center bg-mist text-teal">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2.4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></svg>
+          </div>
+          <h3 class="mt-6 text-xl font-display text-navy">Learn to actually sail</h3>
+          <p class="mt-3 text-navy/65 leading-relaxed">Don't just watch the sea from the rail. Take the helm, read the wind and trim the sails — guided by Alexandre, a certified Yacht Master.</p>
+        </article>
+        <!-- card 3 -->
+        <article class="lift reveal bg-white rounded-3xl p-8 shadow-card border border-navy/5" data-delay="3">
+          <div class="w-14 h-14 rounded-2xl grid place-items-center bg-mist text-teal">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v15"/><path d="M12 5c3.5 1 7 4.5 8 11H12"/><path d="M4 19h16"/><path d="M6 19l-2 3M18 19l2 3"/></svg>
+          </div>
+          <h3 class="mt-6 text-xl font-display text-navy">A classic under sail</h3>
+          <p class="mt-3 text-navy/65 leading-relaxed">LAZER is a true sailing yacht, not a motor platform. Cut the engine, let the wind do the work and fall into the rhythm of the open Atlantic.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= MANIFESTO BAND ======================= -->
+  <section id="manifesto" class="relative bg-navy-deep text-white overflow-hidden grain">
+    <!-- atmospheric underwater texture (real asset) -->
+    <div class="absolute inset-0 bg-cover bg-center opacity-25" style="background-image:url('assets/ocean-underwater.jpg');"></div>
+    <div class="absolute inset-0" style="background:radial-gradient(90% 120% at 80% 10%, rgba(15,164,193,.22), transparent 55%), linear-gradient(180deg, rgba(12,19,48,.82), rgba(12,19,48,.92));"></div>
+    <div class="relative max-w-5xl mx-auto px-5 sm:px-8 py-24 sm:py-28 text-center">
+      <p class="eyebrow text-gold-soft justify-center reveal">No crowds. No catamarans.</p>
+      <h2 class="reveal mt-6 font-display text-[clamp(2.4rem,6vw,4.5rem)] leading-[1.02] tracking-tight">You are the captain.</h2>
+      <p class="reveal mt-6 max-w-2xl mx-auto text-white/80 text-lg sm:text-xl leading-relaxed" data-delay="1">
+        Steer the wheel of the ship. Feel her lean into the wind and set your own course along Madeira's coast — with a Yacht Master right beside you. This isn't a tour you watch. It's a sea you command.
+      </p>
+      <div class="reveal mt-9 flex flex-wrap justify-center gap-3" data-delay="2">
+        <a href="#learn" class="btn btn-primary">Explore learn-to-sail</a>
+        <a href="#contact" class="btn btn-ghost">Request a quote</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= LAZER TOURS ======================= -->
+  <section id="tours" class="relative bg-white py-24 sm:py-32">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl reveal">
+        <p class="eyebrow text-teal">Lazer Experiences</p>
+        <h2 class="mt-5 font-display text-navy text-[clamp(2rem,4.5vw,3.2rem)] leading-tight tracking-tight">Choose your experience</h2>
+        <p class="mt-5 text-navy/70 text-lg leading-relaxed">Private starting points on the water — each one a foundation you can combine with a <a href="#learn" class="text-teal underline decoration-gold/50 underline-offset-4 hover:decoration-gold">learn-to-sail lesson</a> or a <a href="#journeys" class="text-teal underline decoration-gold/50 underline-offset-4 hover:decoration-gold">signature journey</a>.</p>
+      </div>
+
+      <div class="mt-14 grid md:grid-cols-3 gap-7">
+        <!-- Tour: Sunrise | Sunset -->
+        <article class="lift reveal group rounded-3xl overflow-hidden bg-white shadow-card border border-navy/5" data-delay="1">
+          <div class="relative h-44 grain overflow-hidden" style="background:linear-gradient(135deg,#1b2c63,#0e5878);">
+            <div class="absolute inset-0 opacity-30" style="background:radial-gradient(70% 120% at 80% -10%, #f6c87a, transparent 60%);"></div>
+            <svg class="absolute right-5 top-6 text-white/85" width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="4"/><path d="M12 3v2M5 7l1.4 1.4M19 7l-1.4 1.4M2 17h20M4 21h16"/></svg>
+            <span class="absolute left-6 -bottom-6 w-[68px] h-[68px] rounded-full bg-gold text-navy grid place-items-center font-display text-lg shadow-float border-4 border-white">3h</span>
+          </div>
+          <div class="p-7 pt-10">
+            <h3 class="text-2xl font-display text-navy">Sunrise <span class="text-navy/30">|</span> Sunset</h3>
+            <p class="mt-3 text-navy/65 leading-relaxed">Enjoy the magical colours of sunrise or sunset on board, on a peaceful trip that shows you Madeira from the ocean.</p>
+            <div class="mt-6 flex items-center justify-between">
+              <a href="#book" class="link-arrow">Check availability <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+              <a href="#contact" class="text-sm text-navy/45 hover:text-teal transition-colors">or enquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tour: Half Day / Full Day -->
+        <article class="lift reveal group rounded-3xl overflow-hidden bg-white shadow-card border border-navy/5" data-delay="2">
+          <div class="relative h-44 grain overflow-hidden" style="background:linear-gradient(135deg,#0e5878,#0fa4c1);">
+            <div class="absolute inset-0 opacity-25" style="background:radial-gradient(70% 120% at 80% -10%, #ffffff, transparent 55%);"></div>
+            <svg class="absolute right-5 top-6 text-white/85" width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18l-2-7H5l-2 7Z"/><path d="M12 11V4l6 4"/><path d="M2 22c1.5-1 3-1 4.5 0s3 1 4.5 0 3-1 4.5 0 3 1 4.5 0"/></svg>
+            <span class="absolute left-6 -bottom-6 px-4 h-[68px] rounded-full bg-gold text-navy grid place-items-center font-display text-base shadow-float border-4 border-white">6h–8h</span>
+          </div>
+          <div class="p-7 pt-10">
+            <h3 class="text-2xl font-display text-navy">Half Day / Full Day</h3>
+            <p class="mt-3 text-navy/65 leading-relaxed">Whether it's a day, a morning or an afternoon, it will always be the perfect opportunity to relax, sail or go on an adventure on board.</p>
+            <div class="mt-6 flex items-center justify-between">
+              <a href="#book" class="link-arrow">Check availability <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+              <a href="#contact" class="text-sm text-navy/45 hover:text-teal transition-colors">or enquire</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Tour: Sailing & Yoga -->
+        <article class="lift reveal group rounded-3xl overflow-hidden bg-white shadow-card border border-navy/5" data-delay="3">
+          <div class="relative h-44 grain overflow-hidden" style="background:linear-gradient(135deg,#28407e,#0e5878);">
+            <div class="absolute inset-0 opacity-25" style="background:radial-gradient(70% 120% at 80% -10%, #e0cba3, transparent 60%);"></div>
+            <svg class="absolute right-5 top-6 text-white/85" width="74" height="74" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v6m0 0-5 3m5-3 5 3M5 10c2 1.5 5 1.5 7 0m0 0c2 1.5 5 1.5 7 0"/></svg>
+            <span class="absolute left-6 -bottom-6 w-[68px] h-[68px] rounded-full bg-gold text-navy grid place-items-center font-display text-lg shadow-float border-4 border-white">4h</span>
+          </div>
+          <div class="p-7 pt-10">
+            <h3 class="text-2xl font-display text-navy">Sailing &amp; Yoga</h3>
+            <p class="mt-3 text-navy/65 leading-relaxed">Experience the unique combination of sailing and yoga with a private instructor from Madeira Yoga Experience, in exclusive locations for a total connection with the sea and nature.</p>
+            <div class="mt-6 flex items-center justify-between">
+              <a href="#book" class="link-arrow">Check availability <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+              <a href="#contact" class="text-sm text-navy/45 hover:text-teal transition-colors">or enquire</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= LEARN TO SAIL ======================= -->
+  <section id="learn" class="relative bg-mist py-24 sm:py-32 overflow-hidden">
+    <div class="absolute inset-0 pointer-events-none" style="background:radial-gradient(70% 70% at 92% 0%, rgba(15,164,193,.12), transparent 55%);"></div>
+    <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl reveal">
+        <span class="inline-flex items-center gap-2 rounded-full bg-navy text-white text-xs font-semibold tracking-wide px-3.5 py-2">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#c8a878" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 22l5-3 5 3-1.5-9.5"/></svg>
+          Learn from a Yacht Master
+        </span>
+        <p class="eyebrow text-teal mt-5">Learn to sail</p>
+        <h2 class="mt-4 font-display text-navy text-[clamp(2rem,4.5vw,3.2rem)] leading-tight tracking-tight">From first sail to skipper-ready</h2>
+        <p class="mt-5 text-navy/70 text-lg leading-relaxed">Anyone can ride a boat — few learn to truly sail one. With Alexandre, a certified Yacht Master, you progress from your very first time at the wheel to the day you steer the ship yourself. You are the captain.</p>
+      </div>
+
+      <div class="mt-14 grid md:grid-cols-3 gap-6">
+        <!-- step 1 -->
+        <article class="lift reveal bg-white rounded-3xl p-8 shadow-card border border-navy/5 relative" data-delay="1">
+          <span class="font-display text-5xl text-gold/40 leading-none">01</span>
+          <h3 class="mt-3 text-xl font-display text-navy">Intro Lesson</h3>
+          <p class="mt-1 text-xs uppercase tracking-eyebrow text-teal">Half day · on the water</p>
+          <p class="mt-4 text-navy/65 leading-relaxed">Your first time at the helm. Points of sail, reading the wind, steering and trimming — the real thing, hands-on from the very first minute.</p>
+        </article>
+        <!-- step 2 -->
+        <article class="lift reveal bg-white rounded-3xl p-8 shadow-card border border-navy/5 relative ring-1 ring-gold/30" data-delay="2">
+          <span class="font-display text-5xl text-gold/40 leading-none">02</span>
+          <h3 class="mt-3 text-xl font-display text-navy">Sailing Course</h3>
+          <p class="mt-1 text-xs uppercase tracking-eyebrow text-teal">Multi-session · progression</p>
+          <p class="mt-4 text-navy/65 leading-relaxed">A structured programme from first sail to confident crew. Build real skill session by session, on a course designed to take you all the way to skipper-ready.</p>
+        </article>
+        <!-- step 3 -->
+        <article class="lift reveal bg-white rounded-3xl p-8 shadow-card border border-navy/5 relative" data-delay="3">
+          <span class="font-display text-5xl text-gold/40 leading-none">03</span>
+          <h3 class="mt-3 text-xl font-display text-navy">Skipper for a Day</h3>
+          <p class="mt-1 text-xs uppercase tracking-eyebrow text-teal">Full day · intensive</p>
+          <p class="mt-4 text-navy/65 leading-relaxed">An intensive day where you run the boat — navigation, helm and docking — with a Yacht Master beside you the whole way. The closest thing to commanding your own yacht.</p>
+        </article>
+      </div>
+
+      <div class="reveal mt-10 flex flex-wrap items-center gap-x-5 gap-y-3">
+        <a href="#contact" class="btn btn-primary">Enquire about courses</a>
+        <p class="text-sm text-navy/55">Single lessons, multi-session courses &amp; gift vouchers — taught in English, Português &amp; Deutsch.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= SIGNATURE JOURNEYS ======================= -->
+  <section id="journeys" class="relative bg-white py-24 sm:py-32">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl reveal">
+        <p class="eyebrow text-teal">Signature Journeys</p>
+        <h2 class="mt-5 font-display text-navy text-[clamp(2rem,4.5vw,3.2rem)] leading-tight tracking-tight">Named routes along Madeira's coast</h2>
+        <p class="mt-5 text-navy/70 text-lg leading-relaxed">Our flagship adventures — an experience, a skill and an iconic destination, combined into one unforgettable journey.</p>
+      </div>
+
+      <div class="mt-14 grid md:grid-cols-3 gap-7">
+        <!-- Helm to Porto Santo -->
+        <article class="lift reveal group rounded-3xl overflow-hidden bg-white shadow-card border border-navy/5" data-delay="1">
+          <div class="relative h-52 grain overflow-hidden" style="background:linear-gradient(150deg,#0c1330,#0e5878);">
+            <div class="absolute inset-0 opacity-30" style="background:radial-gradient(80% 90% at 80% 10%, #c8a878, transparent 60%);"></div>
+            <svg class="absolute right-5 top-5 text-white/25" width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 18c2-1 3-1 5 0s3 1 5 0 3-1 5 0 3 1 5 0"/><path d="M4 18l3-9 3 5 3-8 4 12"/></svg>
+            <span class="absolute left-6 top-6 inline-flex items-center gap-2 text-gold-soft text-xs font-semibold tracking-eyebrow uppercase"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Flagship</span>
+            <h3 class="absolute left-6 bottom-5 right-6 font-display text-2xl text-white leading-tight">Helm to Porto Santo</h3>
+          </div>
+          <div class="p-7">
+            <p class="text-navy/65 leading-relaxed">A full-day crossing to the golden island. Take the helm on open water and learn to navigate a real passage — Madeira's classic blue-water adventure.</p>
+            <div class="mt-5 flex flex-wrap gap-2 text-xs">
+              <span class="rounded-full bg-mist text-teal px-3 py-1 font-medium">Full day</span>
+              <span class="rounded-full bg-mist text-teal px-3 py-1 font-medium">Take the helm</span>
+              <span class="rounded-full bg-mist text-teal px-3 py-1 font-medium">Porto Santo</span>
+            </div>
+            <a href="#contact" class="link-arrow mt-6">Request this journey <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          </div>
+        </article>
+
+        <!-- Sunset Skipper -->
+        <article class="lift reveal group rounded-3xl overflow-hidden bg-white shadow-card border border-navy/5" data-delay="2">
+          <div class="relative h-52 grain overflow-hidden" style="background:linear-gradient(150deg,#28407e,#0fa4c1);">
+            <div class="absolute inset-0 opacity-35" style="background:radial-gradient(80% 90% at 75% 0%, #f6c87a, transparent 60%);"></div>
+            <svg class="absolute right-5 top-5 text-white/30" width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="14" r="4"/><path d="M12 4v3M5 8l1.6 1.6M19 8l-1.6 1.6M2 19h20"/></svg>
+            <span class="absolute left-6 top-6 inline-flex items-center gap-2 text-white/80 text-xs font-semibold tracking-eyebrow uppercase"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Most loved</span>
+            <h3 class="absolute left-6 bottom-5 right-6 font-display text-2xl text-white leading-tight">Sunset Skipper</h3>
+          </div>
+          <div class="p-7">
+            <p class="text-navy/65 leading-relaxed">Trim the sails along the Cabo Girão cliffs as the sun drops into the Atlantic — a sunset sail where you do the sailing, not just the watching.</p>
+            <div class="mt-5 flex flex-wrap gap-2 text-xs">
+              <span class="rounded-full bg-mist text-teal px-3 py-1 font-medium">Sunset sail</span>
+              <span class="rounded-full bg-mist text-teal px-3 py-1 font-medium">Take the helm</span>
+              <span class="rounded-full bg-mist text-teal px-3 py-1 font-medium">Cabo Girão</span>
+            </div>
+            <a href="#contact" class="link-arrow mt-6">Request this journey <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          </div>
+        </article>
+
+        <!-- São Lourenço Explorer -->
+        <article class="lift reveal group rounded-3xl overflow-hidden bg-white shadow-card border border-navy/5" data-delay="3">
+          <div class="relative h-52 grain overflow-hidden" style="background:linear-gradient(150deg,#1b2c63,#0e5878);">
+            <div class="absolute inset-0 opacity-30" style="background:radial-gradient(80% 90% at 80% 10%, #9fb8d6, transparent 60%);"></div>
+            <svg class="absolute right-5 top-5 text-white/25" width="90" height="90" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-8 4 5 3-4 6 7Z"/><path d="M2 20h20"/></svg>
+            <span class="absolute left-6 top-6 inline-flex items-center gap-2 text-white/80 text-xs font-semibold tracking-eyebrow uppercase"><span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Half day</span>
+            <h3 class="absolute left-6 bottom-5 right-6 font-display text-2xl text-white leading-tight">São Lourenço Explorer</h3>
+          </div>
+          <div class="p-7">
+            <p class="text-navy/65 leading-relaxed">Sail the dramatic volcanic peninsula of Ponta de São Lourenço, dropping anchor for a swim and snorkel in its wild, sheltered coves.</p>
+            <div class="mt-5 flex flex-wrap gap-2 text-xs">
+              <span class="rounded-full bg-mist text-teal px-3 py-1 font-medium">Half day</span>
+              <span class="rounded-full bg-mist text-teal px-3 py-1 font-medium">Swim &amp; snorkel</span>
+              <span class="rounded-full bg-mist text-teal px-3 py-1 font-medium">São Lourenço</span>
+            </div>
+            <a href="#contact" class="link-arrow mt-6">Request this journey <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+          </div>
+        </article>
+      </div>
+
+      <p class="reveal mt-8 text-sm text-navy/55 max-w-2xl">Every journey is built from an <span class="text-navy/80 font-medium">experience</span> + an <span class="text-navy/80 font-medium">adventure</span> + an iconic <span class="text-navy/80 font-medium">location</span> — and can be tailored to your group. Want a different route? <a href="#contact" class="text-teal underline decoration-gold/50 underline-offset-4 hover:decoration-gold">Tell us your dream day.</a></p>
+    </div>
+  </section>
+
+  <!-- ======================= LAZER ADVENTURE ======================= -->
+  <section id="adventure" class="relative bg-navy text-white py-24 sm:py-32 overflow-hidden grain">
+    <div class="absolute inset-0" style="background:radial-gradient(80% 80% at 12% 0%, rgba(15,164,193,.18), transparent 55%);"></div>
+    <div class="relative max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl reveal">
+        <p class="eyebrow text-gold-soft">Lazer Adventure</p>
+        <h2 class="mt-5 font-display text-[clamp(2rem,4.5vw,3.2rem)] leading-tight tracking-tight">Everything you can add on board</h2>
+        <p class="mt-5 text-white/70 text-lg leading-relaxed">From taking the helm to snorkelling a hidden cove — mix and match to build your perfect day, and we'll bring the gear.</p>
+      </div>
+
+      <div class="mt-14 grid grid-cols-2 md:grid-cols-4 gap-y-10 gap-x-6">
+        <!-- activity items -->
+        <div class="activity reveal flex flex-col items-center text-center gap-4">
+          <div class="tile-ico w-20 h-20 rounded-full bg-white grid place-items-center text-navy">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="9"/><path d="M12 1v4M12 19v4M1 12h4M19 12h4M4.9 4.9l2.8 2.8M16.3 16.3l2.8 2.8M19.1 4.9l-2.8 2.8M7.7 16.3l-2.8 2.8"/></svg>
+          </div>
+          <span class="font-medium">Take the Helm</span>
+        </div>
+        <div class="activity reveal flex flex-col items-center text-center gap-4" data-delay="1">
+          <div class="tile-ico w-20 h-20 rounded-full bg-white grid place-items-center text-navy">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="9" r="3"/><path d="M11 9h6a3 3 0 0 1 3 3v0"/><path d="M3 20c1.4-1 2.8-1 4.2 0s2.8 1 4.2 0 2.8-1 4.2 0 2.8 1 4.2 0"/></svg>
+          </div>
+          <span class="font-medium">Snorkeling</span>
+        </div>
+        <div class="activity reveal flex flex-col items-center text-center gap-4" data-delay="2">
+          <div class="tile-ico w-20 h-20 rounded-full bg-white grid place-items-center text-navy">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="3" x2="12" y2="21"/><path d="M12 3c-2.2 0-3.5 1.4-3.5 3.2C8.5 8 10 9 12 9s3.5-1 3.5-2.8C15.5 4.4 14.2 3 12 3Z"/></svg>
+          </div>
+          <span class="font-medium">Paddle</span>
+        </div>
+        <div class="activity reveal flex flex-col items-center text-center gap-4" data-delay="3">
+          <div class="tile-ico w-20 h-20 rounded-full bg-white grid place-items-center text-navy">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14c3.5 1.6 14.5 1.6 18 0-3.5-1.6-14.5-1.6-18 0Z"/><line x1="7" y1="5" x2="17" y2="19"/></svg>
+          </div>
+          <span class="font-medium">Kayak</span>
+        </div>
+        <div class="activity reveal flex flex-col items-center text-center gap-4">
+          <div class="tile-ico w-20 h-20 rounded-full bg-white grid place-items-center text-navy">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16 8 14 14 8 16 10 10 16 8"/></svg>
+          </div>
+          <span class="font-medium">Learn to Navigate</span>
+        </div>
+        <div class="activity reveal flex flex-col items-center text-center gap-4" data-delay="1">
+          <div class="tile-ico w-20 h-20 rounded-full bg-white grid place-items-center text-navy">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M12 4l7 3-7 3"/><path d="M12 9l-6 2.5L12 14"/></svg>
+          </div>
+          <span class="font-medium">Mast Climbing</span>
+        </div>
+        <div class="activity reveal flex flex-col items-center text-center gap-4" data-delay="2">
+          <div class="tile-ico w-20 h-20 rounded-full bg-white grid place-items-center text-navy">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3v6a4 4 0 0 0 8 0V3"/><path d="M9 13c-1 3-1 6 0 8h6c1-2 1-5 0-8"/><path d="M8 6h8"/></svg>
+          </div>
+          <span class="font-medium">Appetisers · Food &amp; Drinks</span>
+        </div>
+        <div class="activity reveal flex flex-col items-center text-center gap-4" data-delay="3">
+          <div class="tile-ico w-20 h-20 rounded-full bg-white grid place-items-center text-navy">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg>
+          </div>
+          <span class="font-medium">Photography &amp; Video</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= BOOKING WIDGET (visual demo) ======================= -->
+  <section id="book" class="relative bg-cream py-24 sm:py-32">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl reveal">
+        <p class="eyebrow text-teal">Book now</p>
+        <h2 class="mt-5 font-display text-navy text-[clamp(2rem,4.5vw,3.2rem)] leading-tight tracking-tight">Check dates &amp; reserve</h2>
+        <p class="mt-5 text-navy/70 text-lg leading-relaxed">Pick a day and a tour — we'll confirm your booking within hours.</p>
+      </div>
+
+      <div class="reveal mt-12 bg-white rounded-4xl shadow-float border border-navy/5 p-6 sm:p-9" data-delay="1">
+        <!-- step indicator -->
+        <div class="flex items-center gap-3 mb-8">
+          <span class="w-9 h-9 rounded-full bg-navy text-white grid place-items-center text-sm font-semibold">1</span>
+          <span class="h-[2px] w-16 sm:w-28 bg-navy/15 rounded"></span>
+          <span class="w-9 h-9 rounded-full bg-navy/10 text-navy/50 grid place-items-center text-sm font-semibold">2</span>
+          <span class="ml-3 text-sm text-navy/55 font-medium">Date &amp; experience</span>
+        </div>
+
+        <div class="grid lg:grid-cols-[1.1fr_1fr] gap-9">
+          <!-- calendar -->
+          <div>
+            <div class="flex items-center justify-between mb-4">
+              <h3 class="font-display text-xl text-navy" id="cal-title">June 2026</h3>
+              <div class="flex gap-2">
+                <button class="w-9 h-9 rounded-full border border-navy/15 grid place-items-center text-navy/60 hover:border-cyan hover:text-cyan transition-colors" aria-label="Previous month" disabled>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <button class="w-9 h-9 rounded-full border border-navy/15 grid place-items-center text-navy/60 hover:border-cyan hover:text-cyan transition-colors" aria-label="Next month">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+              </div>
+            </div>
+            <div class="cal-grid mb-1" id="cal-dow"></div>
+            <div class="cal-grid" id="cal-days"></div>
+
+            <!-- legend -->
+            <div class="mt-6 grid grid-cols-2 gap-y-3 gap-x-4 text-sm text-navy/70">
+              <span class="inline-flex items-center gap-2"><span class="legend-dot" style="border-color:#2fa36a;color:#1f7a4d">15</span> Available</span>
+              <span class="inline-flex items-center gap-2"><span class="legend-dot" style="border-color:#d9534f;color:#c0413d">15</span> Booked</span>
+              <span class="inline-flex items-center gap-2"><span class="legend-dot" style="border-color:#e7b53c;color:#b08612">15</span> Pending</span>
+              <span class="inline-flex items-center gap-2"><span class="legend-dot" style="border-color:#a9875a;color:#8a6a3e">15</span> Partially booked</span>
+            </div>
+          </div>
+
+          <!-- time slots + guests -->
+          <div class="lg:border-l lg:border-navy/10 lg:pl-9">
+            <h3 class="font-display text-xl text-navy mb-4">Time slots <span class="text-cyan">*</span></h3>
+            <div class="space-y-3" id="slots">
+              <button class="slot active" data-slot>Sunrise Tour <small>8:00 am – 12:00 pm</small></button>
+              <button class="slot" data-slot>Midday Tour <small>1:00 pm – 4:00 pm</small></button>
+              <button class="slot" data-slot>Sunset Tour <small>5:00 pm – 8:00 pm</small></button>
+              <button class="slot" data-slot>Full Day Tour <small>10:00 am – 8:00 pm</small></button>
+              <button class="slot" data-slot>Multiple Day Tour <small>Tailored itinerary</small></button>
+            </div>
+
+            <div class="mt-7 flex items-center justify-between">
+              <div>
+                <p class="font-display text-lg text-navy">Guests</p>
+                <p class="text-sm text-navy/50">Up to 6 aboard</p>
+              </div>
+              <div class="stepper flex items-center gap-3">
+                <button id="g-minus" aria-label="Fewer guests">–</button>
+                <span id="g-count" class="w-7 text-center font-semibold text-navy text-lg">2</span>
+                <button id="g-plus" aria-label="More guests">+</button>
+              </div>
+            </div>
+
+            <div class="mt-8 flex items-center justify-between gap-4">
+              <p class="text-xs text-navy/45 max-w-[16rem] leading-relaxed">Live availability &amp; secure checkout are on the way — for now we confirm every booking personally.</p>
+              <button id="book-next" class="btn btn-primary !px-7">Next
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= ABOUT / THE SKIPPER ======================= -->
+  <section id="about" class="relative bg-white py-24 sm:py-32">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-12 lg:gap-16 items-center">
+      <div class="reveal relative">
+        <!-- real boat photo; swap-ready for a skipper portrait -->
+        <div class="relative rounded-4xl overflow-hidden shadow-float aspect-[4/3]">
+          <img src="assets/lazer-boat.jpg" alt="LAZER, a classic sailing yacht, anchored beneath Madeira's volcanic cliffs" class="w-full h-full object-cover" style="object-position:50% 55%;" />
+          <div class="absolute inset-0" style="background:linear-gradient(180deg, transparent 50%, rgba(12,19,48,.55));"></div>
+        </div>
+        <!-- floating spec chip -->
+        <div class="absolute -bottom-6 -right-3 sm:right-6 bg-navy text-white rounded-3xl shadow-float px-7 py-5 grain">
+          <p class="font-display text-3xl leading-none">9<span class="text-sky text-xl">m</span></p>
+          <p class="text-xs text-white/70 mt-1 tracking-wide">classic sailing yacht</p>
+        </div>
+      </div>
+
+      <div class="reveal" data-delay="1">
+        <p class="eyebrow text-teal">Meet your skipper</p>
+        <h2 class="mt-5 font-display text-navy text-[clamp(2rem,4.5vw,3.2rem)] leading-tight tracking-tight">Sail with a Yacht Master</h2>
+        <p class="mt-6 text-navy/70 text-lg leading-relaxed">
+          Lazer is the dream of <span class="text-navy font-semibold">Alexandre Pestana</span> — a certified
+          <span class="text-navy font-semibold">Yacht Master</span> who has spent his career aboard some of the world's
+          finest sailing vessels. Now he brings that mastery home to Madeira, on his own classic yacht.
+        </p>
+        <p class="mt-4 text-navy/70 text-lg leading-relaxed">
+          It means you're not just a passenger. You're learning from someone who operates at the very top of the
+          craft — and who would rather hand you the helm and teach you to read the wind than have you watch from the rail.
+        </p>
+        <!-- SWAP-READY: add Alexandre's exact credentials when supplied — e.g. RYA/MCA Yachtmaster Offshore/Ocean,
+             notable vessels & routes, sea miles, years at sea. Keep specifics verifiable. -->
+        <div class="mt-6 flex flex-wrap gap-2.5">
+          <span class="inline-flex items-center gap-2 rounded-full bg-navy text-white text-xs font-semibold px-3.5 py-2"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#c8a878" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M8.5 12.5 7 22l5-3 5 3-1.5-9.5"/></svg> Certified Yacht Master</span>
+          <span class="inline-flex items-center rounded-full bg-mist text-teal text-xs font-semibold px-3.5 py-2">Career aboard world-class yachts</span>
+          <span class="inline-flex items-center rounded-full bg-mist text-teal text-xs font-semibold px-3.5 py-2">English · Português · Deutsch</span>
+        </div>
+        <p class="mt-6 font-display text-2xl text-navy/80 italic">— Alexandre Pestana<span class="not-italic text-sm text-navy/45 font-sans"> · skipper &amp; owner</span></p>
+
+        <dl class="mt-8 grid grid-cols-2 gap-y-5 gap-x-6 max-w-lg">
+          <div class="border-l-2 border-gold pl-4">
+            <dt class="text-xs uppercase tracking-eyebrow text-navy/45">Vessel</dt>
+            <dd class="mt-1 font-medium text-navy">Classic 9 m sailing yacht</dd>
+          </div>
+          <div class="border-l-2 border-gold pl-4">
+            <dt class="text-xs uppercase tracking-eyebrow text-navy/45">Name</dt>
+            <dd class="mt-1 font-medium text-navy">LAZER · POLO0122W</dd>
+          </div>
+          <div class="border-l-2 border-gold pl-4">
+            <dt class="text-xs uppercase tracking-eyebrow text-navy/45">Guests</dt>
+            <dd class="mt-1 font-medium text-navy">Up to 6, fully private</dd>
+          </div>
+          <div class="border-l-2 border-gold pl-4">
+            <dt class="text-xs uppercase tracking-eyebrow text-navy/45">Departs</dt>
+            <dd class="mt-1 font-medium text-navy">Funchal, Madeira</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= A DAY ON BOARD ======================= -->
+  <section id="journey" class="relative bg-mist py-24 sm:py-32">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl reveal">
+        <p class="eyebrow text-teal">A day on board</p>
+        <h2 class="mt-5 font-display text-navy text-[clamp(2rem,4.5vw,3.2rem)] leading-tight tracking-tight">Where the sea takes you</h2>
+        <p class="mt-5 text-navy/70 text-lg leading-relaxed">Every charter is unique, but a classic day with Lazer often flows something like this.</p>
+      </div>
+
+      <div class="mt-14 relative pl-10 sm:pl-14">
+        <span class="tl-line absolute left-3 sm:left-5 top-2 bottom-2 w-[3px] rounded"></span>
+
+        <div class="reveal relative pb-12">
+          <span class="absolute -left-[30px] sm:-left-[42px] top-1 w-5 h-5 rounded-full bg-cyan ring-4 ring-mist"></span>
+          <p class="text-sm font-semibold text-teal">Cast off</p>
+          <h3 class="mt-1 font-display text-xl text-navy">Slip out of Funchal</h3>
+          <p class="mt-2 text-navy/65 leading-relaxed max-w-xl">We leave the marina behind and trade the city for open water and the full sweep of Madeira's south coast.</p>
+        </div>
+        <div class="reveal relative pb-12" data-delay="1">
+          <span class="absolute -left-[30px] sm:-left-[42px] top-1 w-5 h-5 rounded-full bg-cyan ring-4 ring-mist"></span>
+          <p class="text-sm font-semibold text-teal">The cliffs</p>
+          <h3 class="mt-1 font-display text-xl text-navy">Sail beneath Cabo Girão</h3>
+          <p class="mt-2 text-navy/65 leading-relaxed max-w-xl">Glide below one of Europe's highest sea cliffs — 580 metres of sheer volcanic rock plunging into the Atlantic.</p>
+        </div>
+        <div class="reveal relative pb-12" data-delay="2">
+          <span class="absolute -left-[30px] sm:-left-[42px] top-1 w-5 h-5 rounded-full bg-cyan ring-4 ring-mist"></span>
+          <p class="text-sm font-semibold text-teal">Wildlife</p>
+          <h3 class="mt-1 font-display text-xl text-navy">Drift with dolphins &amp; whales</h3>
+          <p class="mt-2 text-navy/65 leading-relaxed max-w-xl">Cut the engine and let resident dolphins and pilot whales come to us in the quiet of a sailing boat.</p>
+        </div>
+        <div class="reveal relative pb-12" data-delay="3">
+          <span class="absolute -left-[30px] sm:-left-[42px] top-1 w-5 h-5 rounded-full bg-cyan ring-4 ring-mist"></span>
+          <p class="text-sm font-semibold text-teal">Anchor</p>
+          <h3 class="mt-1 font-display text-xl text-navy">Swim in a hidden cove</h3>
+          <p class="mt-2 text-navy/65 leading-relaxed max-w-xl">Drop anchor in clear Atlantic water for a swim, a snorkel, or a paddle — at your own pace.</p>
+        </div>
+        <div class="reveal relative" data-delay="3">
+          <span class="absolute -left-[30px] sm:-left-[42px] top-1 w-5 h-5 rounded-full bg-gold ring-4 ring-mist"></span>
+          <p class="text-sm font-semibold text-gold-deep">Golden hour</p>
+          <h3 class="mt-1 font-display text-xl text-navy">Sail home into the sunset</h3>
+          <p class="mt-2 text-navy/65 leading-relaxed max-w-xl">Raise a glass as the sun melts into the ocean and Madeira lights up behind you.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= COMMUNITY / CONTENT ======================= -->
+  <section id="community" class="relative bg-navy-deep text-white overflow-hidden grain">
+    <div class="absolute inset-0 bg-cover bg-center opacity-20" style="background-image:url('assets/ocean-underwater.jpg');"></div>
+    <div class="absolute inset-0" style="background:radial-gradient(80% 120% at 15% 0%, rgba(15,164,193,.20), transparent 55%), linear-gradient(180deg, rgba(12,19,48,.86), rgba(12,19,48,.94));"></div>
+    <div class="relative max-w-7xl mx-auto px-5 sm:px-8 py-20 sm:py-24 grid lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+      <div class="reveal">
+        <span class="inline-flex items-center gap-2 rounded-full bg-gold/15 text-gold-soft text-xs font-semibold tracking-wide px-3 py-1.5">
+          <span class="w-1.5 h-1.5 rounded-full bg-gold"></span> Coming soon
+        </span>
+        <p class="eyebrow text-gold-soft mt-5">Beyond the boat</p>
+        <h2 class="mt-4 font-display text-[clamp(1.9rem,4vw,3rem)] leading-tight tracking-tight">Learn to sail, even before you arrive</h2>
+        <p class="mt-5 text-white/75 text-lg leading-relaxed max-w-xl">We're building a home for sailors-in-the-making — free videos on how to sail and how to look after a boat, plus a community to keep learning between charters. Be the first to know when it launches.</p>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <a href="#contact" class="btn btn-primary">Notify me when it launches</a>
+          <a href="https://www.instagram.com/lazer.sy/" class="btn btn-ghost">Follow @lazer.sy</a>
+        </div>
+      </div>
+      <div class="reveal grid sm:grid-cols-2 gap-4" data-delay="1">
+        <div class="relative rounded-3xl bg-white/5 border border-dashed border-white/20 p-6">
+          <span class="absolute top-4 right-4 rounded-full bg-gold/15 text-gold-soft text-[.62rem] font-bold uppercase tracking-wide px-2.5 py-1">Coming soon</span>
+          <span class="w-11 h-11 rounded-2xl bg-white/10 grid place-items-center text-cyan">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor"><path d="M21.6 7.2a2.7 2.7 0 0 0-1.9-1.9C18 4.8 12 4.8 12 4.8s-6 0-7.7.5A2.7 2.7 0 0 0 2.4 7.2 28 28 0 0 0 2 12a28 28 0 0 0 .4 4.8 2.7 2.7 0 0 0 1.9 1.9c1.7.5 7.7.5 7.7.5s6 0 7.7-.5a2.7 2.7 0 0 0 1.9-1.9A28 28 0 0 0 22 12a28 28 0 0 0-.4-4.8ZM10 15V9l5.2 3L10 15Z"/></svg>
+          </span>
+          <h3 class="mt-4 font-display text-lg">YouTube channel</h3>
+          <p class="mt-1 text-sm text-white/60">Free how-to-sail &amp; how-to-fix-a-boat videos.</p>
+        </div>
+        <div class="relative rounded-3xl bg-white/5 border border-dashed border-white/20 p-6">
+          <span class="absolute top-4 right-4 rounded-full bg-gold/15 text-gold-soft text-[.62rem] font-bold uppercase tracking-wide px-2.5 py-1">Coming soon</span>
+          <span class="w-11 h-11 rounded-2xl bg-white/10 grid place-items-center text-cyan">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M22 9 12 5 2 9l10 4 10-4Z"/><path d="M6 11v4.5c0 1.2 2.7 2.5 6 2.5s6-1.3 6-2.5V11"/><path d="M22 9v5"/></svg>
+          </span>
+          <h3 class="mt-4 font-display text-lg">Skool community</h3>
+          <p class="mt-1 text-sm text-white/60">Learn to Sail &amp; Learn to Fix a Boat — keep learning between charters.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= REVIEWS ======================= -->
+  <section id="reviews" class="relative bg-white py-24 sm:py-32">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8">
+      <div class="max-w-2xl reveal">
+        <p class="eyebrow text-teal">Guest stories</p>
+        <h2 class="mt-5 font-display text-navy text-[clamp(2rem,4.5vw,3.2rem)] leading-tight tracking-tight">Loved by those aboard</h2>
+      </div>
+
+      <div class="mt-14 grid md:grid-cols-3 gap-6">
+        <figure class="lift reveal bg-cream rounded-3xl p-8 border border-navy/5 shadow-card" data-delay="1">
+          <div class="flex gap-1 text-gold" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote class="mt-5 text-navy/80 leading-relaxed">"The most peaceful day of our whole trip. We saw dolphins, swam in a hidden bay and watched the sunset with a glass of wine. Completely private — just magical."</blockquote>
+          <figcaption class="mt-6 text-sm"><span class="font-semibold text-navy">Sophie &amp; Mark</span><span class="text-navy/45"> · United Kingdom</span></figcaption>
+        </figure>
+        <figure class="lift reveal bg-cream rounded-3xl p-8 border border-navy/5 shadow-card" data-delay="2">
+          <div class="flex gap-1 text-gold" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote class="mt-5 text-navy/80 leading-relaxed">"Unser Skipper kannte jede Bucht. Segeln unter den Klippen von Cabo Girão war atemberaubend. Absolute Empfehlung für Madeira!"</blockquote>
+          <figcaption class="mt-6 text-sm"><span class="font-semibold text-navy">Familie Brandt</span><span class="text-navy/45"> · Deutschland</span></figcaption>
+        </figure>
+        <figure class="lift reveal bg-cream rounded-3xl p-8 border border-navy/5 shadow-card" data-delay="3">
+          <div class="flex gap-1 text-gold" aria-label="5 out of 5 stars">★★★★★</div>
+          <blockquote class="mt-5 text-navy/80 leading-relaxed">"O pôr do sol no mar com a aula de yoga a bordo foi inesquecível. Um dia diferente de tudo o que já fizemos na Madeira."</blockquote>
+          <figcaption class="mt-6 text-sm"><span class="font-semibold text-navy">Inês &amp; João</span><span class="text-navy/45"> · Portugal</span></figcaption>
+        </figure>
+      </div>
+      <p class="reveal mt-6 inline-flex items-center gap-2 text-sm text-navy/50"><svg width="16" height="16" viewBox="0 0 24 24" fill="#c8a878"><path d="m12 2 2.9 6.3 6.9.7-5.1 4.6 1.4 6.8L12 17.8 5.9 20.4l1.4-6.8L2.2 9l6.9-.7L12 2Z"/></svg> Reviews shared by our guests on Google</p>
+    </div>
+  </section>
+
+  <!-- ======================= FAQ ======================= -->
+  <section id="faq" class="relative bg-cream py-24 sm:py-32">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8">
+      <div class="reveal text-center">
+        <p class="eyebrow text-teal justify-center">Good to know</p>
+        <h2 class="mt-5 font-display text-navy text-[clamp(2rem,4.5vw,3.2rem)] leading-tight tracking-tight">Frequently asked</h2>
+      </div>
+
+      <div class="mt-12 reveal">
+        <details class="faq" open>
+          <summary>Do I need any sailing experience?<span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></summary>
+          <div class="faq-body">None at all. Your skipper handles everything — you're welcome to take the helm and learn, or simply relax and enjoy the ride.</div>
+        </details>
+        <details class="faq">
+          <summary>Can complete beginners learn to sail?<span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></summary>
+          <div class="faq-body">Absolutely — that's the whole idea. Alexandre is a certified Yacht Master and teaches from the very first minute, whether it's a single intro lesson or a full course toward becoming skipper-ready. Gift vouchers are available too.</div>
+        </details>
+        <details class="faq">
+          <summary>Can we sail to Porto Santo or do a multi-day trip?<span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></summary>
+          <div class="faq-body">Yes. The "Helm to Porto Santo" crossing is our flagship full-day passage, and longer or overnight adventures can be arranged on request — a real taste of blue-water sailing.</div>
+        </details>
+        <details class="faq">
+          <summary>What's included on board?<span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></summary>
+          <div class="faq-body">Your private skipper, all safety equipment, water and soft drinks, and the gear for the activities you choose — snorkelling, paddle and kayak included.</div>
+        </details>
+        <details class="faq">
+          <summary>What happens if the weather turns?<span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></summary>
+          <div class="faq-body">Madeira's south coast is sheltered and sailable nearly year-round. If conditions aren't safe or pleasant, we'll happily reschedule or refund your booking.</div>
+        </details>
+        <details class="faq">
+          <summary>What should I bring?<span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></summary>
+          <div class="faq-body">Swimwear, a towel, sunscreen, a light layer for the breeze, and a sense of adventure. We'll take care of the rest.</div>
+        </details>
+        <details class="faq">
+          <summary>Which languages do you speak?<span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></summary>
+          <div class="faq-body">English, Português and Deutsch — so most guests feel right at home aboard.</div>
+        </details>
+        <details class="faq">
+          <summary>How many people can come?<span class="faq-icon"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg></span></summary>
+          <div class="faq-body">Up to six guests — and every charter is fully private to your group, never shared with strangers.</div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= CONTACT ======================= -->
+  <section id="contact" class="relative bg-navy-deep text-white py-24 sm:py-32 overflow-hidden grain">
+    <div class="absolute inset-0" style="background:radial-gradient(80% 80% at 90% 0%, rgba(15,164,193,.16), transparent 55%);"></div>
+    <div class="relative max-w-7xl mx-auto px-5 sm:px-8 grid lg:grid-cols-2 gap-12 lg:gap-16">
+      <!-- Quote form -->
+      <div class="reveal">
+        <p class="eyebrow text-gold-soft">Request a quote</p>
+        <h2 class="mt-5 font-display text-[clamp(2rem,4.5vw,3.2rem)] leading-tight tracking-tight">Plan your charter</h2>
+        <p class="mt-5 text-white/70 leading-relaxed max-w-md">Tell us a little about your day on the water and we'll reply within a few hours with availability and a tailored quote.</p>
+
+        <form id="quote-form" class="mt-8 space-y-4" novalidate>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input required name="name" type="text" placeholder="Your name" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3.5 text-white placeholder-white/45 focus:border-cyan focus:bg-white/10 transition-colors" />
+            <input required name="email" type="email" placeholder="Email" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3.5 text-white placeholder-white/45 focus:border-cyan focus:bg-white/10 transition-colors" />
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <input name="phone" type="tel" placeholder="Phone (optional)" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3.5 text-white placeholder-white/45 focus:border-cyan focus:bg-white/10 transition-colors" />
+            <select name="guests" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3.5 text-white focus:border-cyan focus:bg-white/10 transition-colors">
+              <option class="text-navy" value="" selected disabled>Guests</option>
+              <option class="text-navy">1 guest</option><option class="text-navy">2 guests</option><option class="text-navy">3 guests</option>
+              <option class="text-navy">4 guests</option><option class="text-navy">5 guests</option><option class="text-navy">6 guests</option>
+            </select>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <select name="tour" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3.5 text-white focus:border-cyan focus:bg-white/10 transition-colors">
+              <option class="text-navy" value="" selected disabled>What interests you?</option>
+              <optgroup label="Experiences">
+                <option class="text-navy">Sunrise / Sunset (3h)</option>
+                <option class="text-navy">Half Day / Full Day (6–8h)</option>
+                <option class="text-navy">Sailing &amp; Yoga (4h)</option>
+              </optgroup>
+              <optgroup label="Learn to sail">
+                <option class="text-navy">Intro lesson</option>
+                <option class="text-navy">Sailing course</option>
+                <option class="text-navy">Skipper for a Day</option>
+              </optgroup>
+              <optgroup label="Signature journeys">
+                <option class="text-navy">Helm to Porto Santo</option>
+                <option class="text-navy">Sunset Skipper (Cabo Girão)</option>
+                <option class="text-navy">São Lourenço Explorer</option>
+              </optgroup>
+              <option class="text-navy">Not sure yet</option>
+            </select>
+            <input name="date" type="date" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3.5 text-white placeholder-white/45 focus:border-cyan focus:bg-white/10 transition-colors [color-scheme:dark]" />
+          </div>
+          <textarea name="message" rows="3" placeholder="Tell us about your perfect day on the water…" class="w-full rounded-xl bg-white/5 border border-white/15 px-4 py-3.5 text-white placeholder-white/45 focus:border-cyan focus:bg-white/10 transition-colors resize-none"></textarea>
+          <button type="submit" class="btn btn-primary w-full sm:w-auto">Send request</button>
+          <p id="form-note" class="text-sm text-cyan font-medium hidden">Thank you — your request is on its way. We'll be in touch very soon. ⛵</p>
+        </form>
+      </div>
+
+      <!-- Contact details + map -->
+      <div class="reveal" data-delay="1">
+        <div class="space-y-5">
+          <a href="https://wa.me/351912936006" class="flex items-center gap-4 group">
+            <span class="w-12 h-12 rounded-2xl bg-white/8 border border-white/12 grid place-items-center text-cyan group-hover:bg-cyan group-hover:text-white transition-colors">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+            </span>
+            <span><span class="block text-xs uppercase tracking-eyebrow text-white/45">Call / WhatsApp</span><span class="font-medium">+351 912 936 006</span></span>
+          </a>
+          <a href="mailto:lazerpestana@gmail.com" class="flex items-center gap-4 group">
+            <span class="w-12 h-12 rounded-2xl bg-white/8 border border-white/12 grid place-items-center text-cyan group-hover:bg-cyan group-hover:text-white transition-colors">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 6 9-6"/></svg>
+            </span>
+            <span><span class="block text-xs uppercase tracking-eyebrow text-white/45">Email</span><span class="font-medium">lazerpestana@gmail.com</span></span>
+          </a>
+          <a href="https://www.instagram.com/lazer.sy/" class="flex items-center gap-4 group">
+            <span class="w-12 h-12 rounded-2xl bg-white/8 border border-white/12 grid place-items-center text-cyan group-hover:bg-cyan group-hover:text-white transition-colors">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+            </span>
+            <span><span class="block text-xs uppercase tracking-eyebrow text-white/45">Instagram</span><span class="font-medium">@lazer.sy</span></span>
+          </a>
+          <div class="flex items-center gap-4">
+            <span class="w-12 h-12 rounded-2xl bg-white/8 border border-white/12 grid place-items-center text-cyan">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </span>
+            <span><span class="block text-xs uppercase tracking-eyebrow text-white/45">Departs from</span><span class="font-medium">Marina do Funchal · Madeira</span></span>
+          </div>
+        </div>
+
+        <div class="mt-8 relative h-64 rounded-3xl overflow-hidden border border-white/10 shadow-float">
+          <!-- branded fallback shown until / if the live map loads -->
+          <div class="absolute inset-0 grid place-items-center text-center grain" style="background:linear-gradient(135deg,#1b2c63,#0e5878);">
+            <div class="text-white/85">
+              <svg class="mx-auto mb-2" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 12-9 12s-9-5-9-12a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              <p class="font-display text-lg">Marina do Funchal</p>
+              <p class="text-xs text-white/60 tracking-wide">Madeira · Portugal</p>
+            </div>
+          </div>
+          <iframe
+            title="Marina do Funchal, Madeira"
+            class="relative w-full h-full"
+            loading="lazy"
+            src="https://www.openstreetmap.org/export/embed.html?bbox=-16.9320%2C32.6360%2C-16.8880%2C32.6520&amp;layer=mapnik&amp;marker=32.6440%2C-16.9090"
+            style="filter:grayscale(.15) contrast(1.05);"></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================= FOOTER ======================= -->
+  <footer class="bg-navy text-white">
+    <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 grid gap-10 md:grid-cols-[1.4fr_1fr_1fr_1fr]">
+      <div>
+        <img src="brand_assets/Logos/SVG/Logo-Lazer-06.svg" alt="Lazer Sailing Experiences" class="h-12 w-auto" />
+        <p class="mt-5 text-white/55 text-sm leading-relaxed max-w-xs">Private sailing charters on the Atlantic coast of Madeira. Set sail, slow down, connect.</p>
+        <div class="mt-6 flex gap-3">
+          <a href="https://www.instagram.com/lazer.sy/" aria-label="Instagram" class="w-10 h-10 rounded-full border border-white/15 grid place-items-center text-white/80 hover:bg-cyan hover:border-cyan hover:text-white transition-colors">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+          </a>
+          <a href="https://www.facebook.com/alexandre.pestana.526" aria-label="Facebook" class="w-10 h-10 rounded-full border border-white/15 grid place-items-center text-white/80 hover:bg-cyan hover:border-cyan hover:text-white transition-colors">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14 9h3l.5-3H14V4.5c0-.9.3-1.5 1.6-1.5H17V.3C16.7.2 15.8 0 14.7 0 12.3 0 11 1.3 11 3.9V6H8v3h3v9h3V9Z"/></svg>
+          </a>
+          <a href="https://wa.me/351912936006" aria-label="WhatsApp" class="w-10 h-10 rounded-full border border-white/15 grid place-items-center text-white/80 hover:bg-cyan hover:border-cyan hover:text-white transition-colors">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+          </a>
+        </div>
+      </div>
+      <div>
+        <h4 class="font-display text-lg mb-4">Explore</h4>
+        <ul class="space-y-2.5 text-white/60 text-sm">
+          <li><a href="#tours" class="hover:text-cyan transition-colors">Experiences</a></li>
+          <li><a href="#learn" class="hover:text-cyan transition-colors">Learn to sail</a></li>
+          <li><a href="#journeys" class="hover:text-cyan transition-colors">Signature journeys</a></li>
+          <li><a href="#adventure" class="hover:text-cyan transition-colors">Adventure add-ons</a></li>
+          <li><a href="#about" class="hover:text-cyan transition-colors">The skipper</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-display text-lg mb-4">Learn &amp; sail</h4>
+        <ul class="space-y-2.5 text-white/60 text-sm">
+          <li><a href="#learn" class="hover:text-cyan transition-colors">Intro lesson</a></li>
+          <li><a href="#learn" class="hover:text-cyan transition-colors">Sailing course</a></li>
+          <li><a href="#learn" class="hover:text-cyan transition-colors">Skipper for a Day</a></li>
+          <li><a href="#journeys" class="hover:text-cyan transition-colors">Helm to Porto Santo</a></li>
+          <li><a href="#book" class="hover:text-cyan transition-colors">Check availability</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4 class="font-display text-lg mb-4">Get in touch</h4>
+        <ul class="space-y-2.5 text-white/60 text-sm">
+          <li><a href="tel:+351912936006" class="hover:text-cyan transition-colors">+351 912 936 006</a></li>
+          <li><a href="mailto:lazerpestana@gmail.com" class="hover:text-cyan transition-colors break-all">lazerpestana@gmail.com</a></li>
+          <li>Marina do Funchal, Madeira</li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-white/10">
+      <div class="max-w-7xl mx-auto px-5 sm:px-8 py-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-white/45 text-xs">
+        <p>© 2026 Lazer Sailing Experiences · Funchal, Madeira</p>
+        <div class="flex gap-6">
+          <a href="#" class="hover:text-white/80 transition-colors">Privacy</a>
+          <a href="#" class="hover:text-white/80 transition-colors">Terms</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast -->
+  <div id="toast" class="hide fixed bottom-6 left-1/2 -translate-x-1/2 z-[60] bg-navy text-white text-sm font-medium px-5 py-3.5 rounded-full shadow-float border border-white/10"></div>
+
+  <script>
+    // ---------- Header scroll state ----------
+    const header = document.getElementById('site-header');
+    const scrim = document.getElementById('header-scrim');
+    const onScroll = () => {
+      const s = window.scrollY > 24;
+      header.classList.toggle('scrolled', s);
+      if (scrim) scrim.style.opacity = s ? '0' : '1';
+    };
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+
+    // ---------- Mobile menu ----------
+    const menuBtn = document.getElementById('menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    menuBtn.addEventListener('click', () => {
+      const open = mobileMenu.classList.toggle('hidden-menu') === false;
+      menuBtn.setAttribute('aria-expanded', String(open));
+    });
+    mobileMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      mobileMenu.classList.add('hidden-menu');
+      menuBtn.setAttribute('aria-expanded', 'false');
+    }));
+
+    // ---------- Scroll reveal ----------
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('is-visible'); io.unobserve(e.target); } });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+    // ---------- Toast helper ----------
+    const toast = document.getElementById('toast');
+    let toastTimer;
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.remove('hide');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hide'), 4200);
+    }
+
+    // ---------- Booking calendar (visual demo, June 2026) ----------
+    (function () {
+      const dow = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+      const dowEl = document.getElementById('cal-dow');
+      dow.forEach(d => { const s = document.createElement('div'); s.className = 'cal-dow'; s.textContent = d; dowEl.appendChild(s); });
+
+      // June 2026: 1st is a Monday, 30 days. "Today" is the 3rd.
+      const firstDow = 1, daysInMonth = 30, today = 3;
+      const states = { 8: 'booked', 21: 'booked', 12: 'pending', 28: 'pending', 17: 'partial', 24: 'partial' };
+      const past = [1, 2];
+      const daysEl = document.getElementById('cal-days');
+      for (let i = 0; i < firstDow; i++) daysEl.appendChild(document.createElement('div'));
+
+      let selected = null;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const cell = document.createElement('div');
+        cell.className = 'cal-day';
+        cell.textContent = d;
+        let state = states[d] || 'available';
+        if (past.includes(d)) state = 'past';
+        cell.classList.add(state);
+        if (d === today) cell.classList.add('today');
+        if (state !== 'past' && state !== 'booked') {
+          cell.classList.add('is-click');
+          cell.addEventListener('click', () => {
+            if (selected) selected.classList.remove('selected');
+            cell.classList.add('selected');
+            selected = cell;
+          });
+        }
+        if (d === 13) { cell.classList.add('selected'); selected = cell; }
+        daysEl.appendChild(cell);
+      }
+    })();
+
+    // ---------- Time slots ----------
+    document.querySelectorAll('[data-slot]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-slot]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      });
+    });
+
+    // ---------- Guest stepper ----------
+    (function () {
+      const countEl = document.getElementById('g-count');
+      let n = 2;
+      const set = (v) => { n = Math.min(6, Math.max(1, v)); countEl.textContent = n; };
+      document.getElementById('g-minus').addEventListener('click', () => set(n - 1));
+      document.getElementById('g-plus').addEventListener('click', () => set(n + 1));
+    })();
+
+    // ---------- Booking "Next" (demo) ----------
+    document.getElementById('book-next').addEventListener('click', () => {
+      showToast('Booking preview — connect a provider to take live reservations. Sending you to enquiry…');
+      setTimeout(() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }), 600);
+    });
+
+    // ---------- Quote form (front-end demo) ----------
+    document.getElementById('quote-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const f = e.target;
+      if (!f.name.value || !f.email.value) { showToast('Please add your name and email so we can reply.'); return; }
+      document.getElementById('form-note').classList.remove('hidden');
+      f.querySelector('button[type=submit]').textContent = 'Request sent ✓';
+      showToast('Thanks! Your request has been noted. ⛵');
+      // TODO: connect to email/Formspree to actually deliver submissions.
+    });
+  </script>
+</body>
+</html>

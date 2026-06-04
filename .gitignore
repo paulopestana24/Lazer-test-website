@@ -1,0 +1,20 @@
+# ---- Confidential / internal — never publish ----
+STRATEGY-classic-sailing-charter-madeira.md
+Market Research 1.pdf
+Market Research 2.pdf
+CLAUDE.md
+
+# Design source mockups & archives (not needed by the live site)
+260116 Lazer Sailing WEBSITE DESKTOP.pdf
+260121 Lazer Sailing Mobile WEBSITWE.pdf
+Logos Lazer.zip
+
+# Dev/QA artifacts
+temporary screenshots/
+
+# OS / tooling
+node_modules/
+.DS_Store
+Thumbs.db
+*.log
+.vercel
